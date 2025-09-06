@@ -6,6 +6,7 @@ const morgan = require('morgan');
 const mongoose = require("mongoose");
 const PORT = 3000;
 const app = express(); 
+const path = require("path");
 //DB Connection
 mongoose.connect(process.env.MONGODB_URI);
 mongoose.connection.on("connected", () => {
@@ -16,6 +17,7 @@ app.use(express.urlencoded({ extended: false }));
 //Middleware
 app.use(methodOverride("_method"));
 app.use(morgan('dev'));
+ app.use(express.static(path.join(__dirname, "public")));
 
 //Routes
 
